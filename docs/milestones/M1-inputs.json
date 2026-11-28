@@ -184,7 +184,7 @@
     },
     {
       "id": "c-removal",
-      "repository": "diegoami/better-borg-c",
+      "repository": "diegoami/patched-borg-c",
       "base": "fcee6ba74b62ef2737e982217886c1eb61132e20",
       "head": "4ab1fc2620137ee892e9f436ed9bf63633f39a97",
       "tree": "a4129b901fa16240b2ad0949a611e1fdaa1060d3",

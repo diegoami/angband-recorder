@@ -1,5 +1,5 @@
 //! External inputs are replayed; engine decisions and RNG are never supplied.
-//! Adapted from better-borg-c and borg-rs; see CREDITS.md.
+//! Adapted from patched-borg-c and borg-rs; see CREDITS.md.
 pub mod checkpoints;
 
 use serde::{Deserialize, Serialize};

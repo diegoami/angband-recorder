@@ -1,4 +1,4 @@
-/* Adapted from better-borg-c / borg-rs. GPL-2.0; see CREDITS.md. */
+/* Adapted from patched-borg-c / borg-rs. GPL-2.0; see CREDITS.md. */
 #ifndef ANGBAND_RECORDER_H
 #define ANGBAND_RECORDER_H
 #include <stdint.h>

@@ -1,4 +1,4 @@
-/* Engine structure adapter, derived from borg-rs 2411e52 / better-borg-c
+/* Engine structure adapter, derived from borg-rs 2411e52 / patched-borg-c
  * 08a5cd019. GPL-2.0; original dual-licence notices in CREDITS.md. */
 #include "native-replay.h"
 #include "player.h"

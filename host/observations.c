@@ -1,5 +1,5 @@
 /* Read-only Angband observations adapted from borg-rs 2411e52 and
- * better-borg-c 08a5cd019 / 85b6ba8e. See CREDITS.md for licences.
+ * patched-borg-c 08a5cd019 / 85b6ba8e. See CREDITS.md for licences.
  * No input capture, replay or format ownership is implemented here. */
 #define _GNU_SOURCE
 #include "native-replay.h"
