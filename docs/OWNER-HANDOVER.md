@@ -5,7 +5,7 @@
 ```
 workspace/
 ├── borg-rs/            diegoami/borg-rs          (the Rust Borg; most of the recorder work happened here)
-├── better-borg-c/      diegoami/better-borg-c    (the C Borg; where the recorder was born)
+├── patched-borg-c/      diegoami/patched-borg-c    (the C Borg; where the recorder was born)
 ├── borg-reborn-rs/     diegoami/borg-reborn-rs   (the new bot; recordings will be its training data)
 ├── angband-recorder/   diegoami/angband-recorder (new, empty: the owner creates it on GitHub)
 └── borg-cemetery/      diegoami/borg-cemetery    (the runs: death records now, recordings later)
@@ -19,7 +19,7 @@ The recorder is a change to the Angband engine. Vanilla Angband has nothing like
 
 Further owner decisions, the same day:
 - **A clear separation between Angband and the recorder.** Angband is the host and exposes a small fixed interface; the recorder is a plug-in.
-- **The recorder only in the Rust builds.** The consumers are **borg-rs and borg-reborn-rs**. The recorder is **removed from better-borg-c**, so a C-only build is not a constraint. better-borg-c is still in the workspace: to compare its copy, then to remove it there.
+- **The recorder only in the Rust builds.** The consumers are **borg-rs and borg-reborn-rs**. The recorder is **removed from patched-borg-c**, so a C-only build is not a constraint. patched-borg-c is still in the workspace: to compare its copy, then to remove it there.
 - **The recorder is written in Rust** (§2a).
 - **Branching is interactive, inside the game** (§2b; borg-rs #63 holds the same design).
 - **The runs are kept in `diegoami/borg-cemetery`**, not in the code repositories (§2c).
@@ -168,7 +168,7 @@ The overview of every recording/replay feature is **`borg-rs/docs/RECORDING.md`*
 
 ### Provenance (from `borg-rs/tools/IMPORTED.json`)
 
-| borg-rs file | from better-borg-c |
+| borg-rs file | from patched-borg-c |
 |---|---|
 | `angband/src/native-replay.c`/`.h`, its snapshot helper | `08a5cd019` `tools/native-replay.c`, `.h`, `tools/native-observer.c` (merged there in PR #147) |
 | `tools/borg_replay_viewer.py`, `replay-native-inventory.h`, `replay-native-spells.h`, `replay_observations.py` | `85b6ba8e` |
@@ -176,7 +176,7 @@ The overview of every recording/replay feature is **`borg-rs/docs/RECORDING.md`*
 | `scripts/replay_next_death.py`, `produce_death.py` | `22f817c9` |
 
 **borg-rs's additions over the donor:**
-- the engine wiring under `angband/src/` with the CMake option (the donor has it under `tools/`; how it is wired into better-borg-c's game is **not known yet**: check);
+- the engine wiring under `angband/src/` with the CMake option (the donor has it under `tools/`; how it is wired into patched-borg-c's game is **not known yet**: check);
 - the clock wrapper also covering the Rust staticlib's calls;
 - the Rust Borg's keys;
 - borg-rs's own bundle schemas.
@@ -199,9 +199,9 @@ Original licence and credit are preserved. Angband's licence is in `angband/docs
 
 ## 5. The work, in order
 
-1. **Compare the three copies** (better-borg-c's only to take what is better; it is then removed there):
+1. **Compare the three copies** (patched-borg-c's only to take what is better; it is then removed there):
    - borg-rs: `angband/src/native-replay.*`, the hooks above, `tools/`;
-   - better-borg-c: `tools/native-replay.c` and whatever wires it in: hooks in its `angband` source? a build-time patch?
+   - patched-borg-c: `tools/native-replay.c` and whatever wires it in: hooks in its `angband` source? a build-time patch?
    - borg-reborn-rs: does it run the C engine? Does it link a Rust library into it (that decides how the recorder crate is linked, §2a)? Through `inkey_hack`? Does it record anything?
 
    Write down what each has that the others lack, and pick the base.
@@ -214,7 +214,7 @@ Original licence and credit are preserved. Angband's licence is in `angband/docs
    - a licence and credits (from the donor headers and `IMPORTED.json`);
    - tag `v0.1.0` when the round trip passes.
 4. **Pin it from borg-rs first** (its copy is the most complete): vendor the release, link the crate through the Rust Borg's library, add the pin check, and keep the parity suites green (§7). Then borg-reborn-rs.
-5. **Remove the recorder from better-borg-c**, in that repository, following its own `CLAUDE.md`. Keep the provenance: the borg-rs and angband-recorder files keep their "adapted from better-borg-c" credits.
+5. **Remove the recorder from patched-borg-c**, in that repository, following its own `CLAUDE.md`. Keep the provenance: the borg-rs and angband-recorder files keep their "adapted from patched-borg-c" credits.
 6. **Then the recorder features**, in `angband-recorder`, in this order:
    - the tree file and in-game branching (#63, §2b);
    - switch on in game (#64; the same start-up entry point);
@@ -240,7 +240,7 @@ Original licence and credit are preserved. Angband's licence is in `angband/docs
   - raw saves, recordings and runs stay outside Git;
   - **never** open issues, PRs or comments on `angband/angband`.
 - **No benefit claims:** state what was run and what was not.
-- **better-borg-c and borg-reborn-rs:** read their own `CLAUDE.md` before changing anything there.
+- **patched-borg-c and borg-reborn-rs:** read their own `CLAUDE.md` before changing anything there.
 
 ## 8. Recipes (borg-rs)
 

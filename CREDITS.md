@@ -1,14 +1,14 @@
 # Credits and licences
 
-The recorder originated in diegoami/better-borg-c, then was adapted in
+The recorder originated in diegoami/patched-borg-c, then was adapted in
  diegoami/borg-rs. This repository rewrites capture/replay in Rust and keeps
 Angband structure access in a separate C adapter. It contains no Borg policy.
 
-- better-borg-c `08a5cd0198b2a2a9ceb426d4cc4704fd5364d519`:
+- patched-borg-c `08a5cd0198b2a2a9ceb426d4cc4704fd5364d519`:
   `tools/native-replay.c`, `.h`, `native-observer.c` (forked snapshot).
-- better-borg-c `85b6ba8e3748e061db1ff1206163c27272d2de31`:
+- patched-borg-c `85b6ba8e3748e061db1ff1206163c27272d2de31`:
   `tools/native-inventory.h`, `native-spells.h` (player-known observations).
-- better-borg-c `a4084032485a7c7f29153d0b37ce63dede3e4d5a`:
+- patched-borg-c `a4084032485a7c7f29153d0b37ce63dede3e4d5a`:
   combat observations and the replay toolkit.
 - borg-rs `2411e52f411d6984037a85cdb237bd54dd5b81cb`, branch
   `feature/recordings-with-branches`: engine hooks, PID capture, time linker

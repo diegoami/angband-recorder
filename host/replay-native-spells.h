@@ -1,4 +1,4 @@
-/* Adapted from diegoami/better-borg-c 85b6ba8e3748e061db1ff1206163c27272d2de31, tools/native-spells.h. */
+/* Adapted from diegoami/patched-borg-c 85b6ba8e3748e061db1ff1206163c27272d2de31, tools/native-spells.h. */
 /* Player-known spell availability. Same licensing as native-replay.h. */
 #include "cave.h"
 #include "player-spell.h"

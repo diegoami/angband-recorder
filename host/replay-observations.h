@@ -1,5 +1,5 @@
 /* Player-known, observation-only extensions shared by GUI/headless replay.
- * Native helpers adapted from better-borg-c; see IMPORTED.json. Same dual
+ * Native helpers adapted from patched-borg-c; see IMPORTED.json. Same dual
  * licence as Angband (docs/copying.rst). No C Borg globals or algorithms. */
 #ifndef REPLAY_OBSERVATION_STREAM
 #error Define the host recorder stream before including this file

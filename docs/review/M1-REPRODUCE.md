@@ -20,8 +20,8 @@ git clone https://github.com/diegoami/borg-rs.git "$M1_ROOT/borg-rs"
 git -C "$M1_ROOT/borg-rs" switch --detach 10b5b50e792329275bd2a9a1094fbafc45998cba
 git clone https://github.com/diegoami/borg-reborn-rs.git "$M1_ROOT/borg-reborn-rs"
 git -C "$M1_ROOT/borg-reborn-rs" switch --detach a794755072a14e3e0207df6c6cebf5845b400e8f
-git clone https://github.com/diegoami/better-borg-c.git "$M1_ROOT/better-borg-c"
-git -C "$M1_ROOT/better-borg-c" switch --detach 4ab1fc2620137ee892e9f436ed9bf63633f39a97
+git clone https://github.com/diegoami/patched-borg-c.git "$M1_ROOT/patched-borg-c"
+git -C "$M1_ROOT/patched-borg-c" switch --detach 4ab1fc2620137ee892e9f436ed9bf63633f39a97
 mkdir -p "$M1_ROOT/proof"
 export BORG_PLAY_DATA_DIR="$M1_ROOT/proof/play"
 export BORG_DEATH_RECORDS_DIR="$M1_ROOT/proof/deaths"
@@ -116,9 +116,9 @@ run is linked in M1-evidence.json; state whether you reran it or inspected it.
 For the C removal, inspect the **first-parent** diff:
 
 ```sh
-git -C "$M1_ROOT/better-borg-c" diff fcee6ba74b62ef2737e982217886c1eb61132e20 \
+git -C "$M1_ROOT/patched-borg-c" diff fcee6ba74b62ef2737e982217886c1eb61132e20 \
   4ab1fc2620137ee892e9f436ed9bf63633f39a97 -- src/
-cd "$M1_ROOT/better-borg-c"
+cd "$M1_ROOT/patched-borg-c"
 python3 -m unittest discover -s tools
 flock /tmp/angband-validation.lock python3 tools/verify-native.py
 ```

@@ -1,4 +1,4 @@
-/* Adapted from diegoami/better-borg-c 85b6ba8e3748e061db1ff1206163c27272d2de31, tools/native-inventory.h. */
+/* Adapted from diegoami/patched-borg-c 85b6ba8e3748e061db1ff1206163c27272d2de31, tools/native-inventory.h. */
 /* Player-visible inventory observations. Same licensing as native-replay.h.
  * Descriptions use the game's knowledge rules, never ODESC_SPOIL. */
 #include "ui-object.h"

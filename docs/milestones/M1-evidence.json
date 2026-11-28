@@ -88,7 +88,7 @@
           "status": "completed",
           "conclusion": "success",
           "head_sha": "4ab1fc2620137ee892e9f436ed9bf63633f39a97",
-          "url": "https://github.com/diegoami/better-borg-c/actions/runs/43616556286/job/132512772245",
+          "url": "https://github.com/diegoami/patched-borg-c/actions/runs/43616556286/job/132512772245",
           "started_at": "2026-11-14T16:36:48Z",
           "completed_at": "2026-11-14T16:37:54Z"
         }
