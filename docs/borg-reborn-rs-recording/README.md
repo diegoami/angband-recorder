@@ -21,7 +21,8 @@ The scripts are in this directory. `S` below means this directory, e.g.
 | `watch-recording.py` | Plays a recording's screens in the terminal, also live (`--follow`). |
 
 Environment: `BRR_BUILD` (the recording build; when unset, the build `~/angband-builds/current` points at) and
-`BORG_REBORN_RS` (the main checkout, default `~/projects/angband/Parametrized-Borg`).
+`BORG_REBORN_RS` (the main checkout, default `~/projects/angband/Parametrized-Borg`). Existing checkouts at
+`~/projects/angband/borg-reborn-rs` are picked up when the new path is absent.
 
 ## The current build
 

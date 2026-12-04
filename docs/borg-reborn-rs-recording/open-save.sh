@@ -3,11 +3,15 @@
 #   SAVEFILE  e.g. ~/angband-recordings/1/final.save or .../checkpoints/checkpoint-000010-t0000500003.save
 #   NAME      copy name (default: derived from the file); the copy lives in ~/angband-play/NAME and is
 #             reused next time, so you can keep playing it.
-# Uses the X11 build of the main borg-reborn-rs checkout (its ./watch-borg.sh --build-only).
+# Uses the X11 build of the main Parametrized-Borg checkout (its ./watch-borg.sh --build-only).
 # The original file is never touched. Ctrl-Z then z starts the Borg; any key stops it.
 # For the Borg to use the parameters: source run-env.sh first.
 set -euo pipefail
-: "${BORG_REBORN_RS:=$HOME/projects/angband/Parametrized-Borg}"
+default_repo=$HOME/projects/angband/Parametrized-Borg
+if [ ! -d "$default_repo" ] && [ -d "$HOME/projects/angband/borg-reborn-rs" ]; then
+    default_repo=$HOME/projects/angband/borg-reborn-rs
+fi
+: "${BORG_REBORN_RS:=$default_repo}"
 SRC="$(realpath "$1")"
 NAME="${2:-$(basename "$(dirname "$(dirname "$SRC")")")-$(basename "$SRC" .save)}"
 NAME="${NAME//[^A-Za-z0-9_-]/_}"
