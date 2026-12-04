@@ -7,7 +7,7 @@
 # The original file is never touched. Ctrl-Z then z starts the Borg; any key stops it.
 # For the Borg to use the parameters: source run-env.sh first.
 set -euo pipefail
-: "${BORG_REBORN_RS:=$HOME/projects/angband/borg-reborn-rs}"
+: "${BORG_REBORN_RS:=$HOME/projects/angband/Parametrized-Borg}"
 SRC="$(realpath "$1")"
 NAME="${2:-$(basename "$(dirname "$(dirname "$SRC")")")-$(basename "$SRC" .save)}"
 NAME="${NAME//[^A-Za-z0-9_-]/_}"

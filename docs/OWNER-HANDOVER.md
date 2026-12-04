@@ -6,7 +6,7 @@
 workspace/
 ├── borg-rs/            diegoami/borg-rs          (the Rust Borg; most of the recorder work happened here)
 ├── patched-borg-c/      diegoami/patched-borg-c    (the C Borg; where the recorder was born)
-├── borg-reborn-rs/     diegoami/borg-reborn-rs   (the new bot; recordings will be its training data)
+├── borg-reborn-rs/     diegoami/Parametrized-Borg   (the new bot; recordings will be its training data)
 ├── angband-recorder/   diegoami/angband-recorder (new, empty: the owner creates it on GitHub)
 └── borg-cemetery/      diegoami/borg-cemetery    (the runs: death records now, recordings later)
 ```
@@ -19,7 +19,7 @@ The recorder is a change to the Angband engine. Vanilla Angband has nothing like
 
 Further owner decisions, the same day:
 - **A clear separation between Angband and the recorder.** Angband is the host and exposes a small fixed interface; the recorder is a plug-in.
-- **The recorder only in the Rust builds.** The consumers are **borg-rs and borg-reborn-rs**. The recorder is **removed from patched-borg-c**, so a C-only build is not a constraint. patched-borg-c is still in the workspace: to compare its copy, then to remove it there.
+- **The recorder only in the Rust builds.** The consumers are **borg-rs and Parametrized-Borg**. The recorder is **removed from patched-borg-c**, so a C-only build is not a constraint. patched-borg-c is still in the workspace: to compare its copy, then to remove it there.
 - **The recorder is written in Rust** (§2a).
 - **Branching is interactive, inside the game** (§2b; borg-rs #63 holds the same design).
 - **The runs are kept in `diegoami/borg-cemetery`**, not in the code repositories (§2c).
@@ -30,7 +30,7 @@ The longer-term goals it serves (borg-rs issue #62 and its sub-issues #63–#69)
 2. replay it, and move back and forth in it;
 3. from any point, e.g. a few turns before a death, branch and play on, saving the branch **in the same file**; then branch from branches;
 4. later, a site where people upload and download recordings;
-5. later still, a dataset of recorded games to train `borg-reborn-rs`. The existing Borg was built for 3.0.x and does not win 4.2.6; learning from recorded play is the favoured approach.
+5. later still, a dataset of recorded games to train `Parametrized-Borg`. The existing Borg was built for 3.0.x and does not win 4.2.6; learning from recorded play is the favoured approach.
 
 ## 2. What `angband-recorder` does (the proposed scope)
 
@@ -44,7 +44,7 @@ The longer-term goals it serves (borg-rs issue #62 and its sub-issues #63–#69)
      - the bytes of every file at the moment it is read (`.prf` keymaps, `borg.txt`, ...);
      - the terminal size.
    - **Replays** by feeding those back. It never supplies the game's decisions or its RNG, so an identical replay proves the recording is complete.
-   - **Records a bot's keys** at the engine's own bot hook (`inkey_hack`, under `ALLOW_BORG`). Any bot that drives the game through that hook is covered: the C Borg, the Rust Borg, possibly borg-reborn-rs.
+   - **Records a bot's keys** at the engine's own bot hook (`inkey_hack`, under `ALLOW_BORG`). Any bot that drives the game through that hook is covered: the C Borg, the Rust Borg, possibly Parametrized-Borg.
    - **Writes per-frame observations** for viewing and checking only: a screen delta, HP/SP/depth/gold, the full RNG state, and a world fingerprint (a hash of a save written by a forked child).
 2. **One recording format** (borg-rs #63): one file holding a recording and its tree of branches, plus a written spec.
 3. **The tools:** `record`, `replay --verify`, `view` (seek, inventory, spells, combat), `branch --from <segment>@<frame>`, `list`.
@@ -71,9 +71,9 @@ The longer-term goals it serves (borg-rs issue #62 and its sub-issues #63–#69)
 | The recorder core: capture, replay, the streams, the clock wrapper (`__wrap_time` as a Rust `extern "C"` function) | Rust | |
 | Per-frame observations (RNG state, screen, HP/depth) | a thin C callback that hands over the numbers | borg-rs's Rust engine structures (`borg-rs/src/headers/`) are tied to one engine version; a C function is the stabler interface |
 | The file format with its tree, the menu, scrubbing, verify, branch, list | Rust | one implementation of the format for everything |
-| A library to read recordings (borg-reborn-rs's training data; later the browser viewer via WebAssembly for the site) | Rust crate | |
+| A library to read recordings (Parametrized-Borg's training data; later the browser viewer via WebAssembly for the site) | Rust crate | |
 
-**The linking catch:** a C program cannot link two Rust static libraries, because both carry Rust's runtime and the symbols clash. So the recorder is a **crate**, linked through the consumer's existing Rust library: borg-rs's Rust Borg, and borg-reborn-rs's, if it links into the engine; find out (§5 step 1). The C hooks are compiled in only with the recorder's build option, which the Rust builds set. borg-rs's C-Borg oracle build and its parity harness keep it off.
+**The linking catch:** a C program cannot link two Rust static libraries, because both carry Rust's runtime and the symbols clash. So the recorder is a **crate**, linked through the consumer's existing Rust library: borg-rs's Rust Borg, and Parametrized-Borg's, if it links into the engine; find out (§5 step 1). The C hooks are compiled in only with the recorder's build option, which the Rust builds set. borg-rs's C-Borg oracle build and its parity harness keep it off.
 
 ## 2b. Branching inside the game (owner, 2026-11-14)
 
@@ -195,14 +195,14 @@ Original licence and credit are preserved. Angband's licence is in `angband/docs
 - **Saving changes the running game.** The saver compacts the monster list in the live process (`wr_dungeon` → `compact_monsters`), and the running process holds state no save has: the target, the repeat state, the screen, the Borg's memory. So "start recording now" in a running game is unsafe. **The design is: switch on = save at a command boundary, then restart from that save with recording on from process start** (borg-rs #64).
 - **A Borg on a branch restarts fresh.** The Borg's private memory is not in a save, so a Borg that continues a branch starts fresh there. A human continuing a branch needs nothing.
 - **Alternative, parked:** record an *unmodified* vanilla binary by intercepting `time`, `getpid`, file reads and terminal input from outside (an `LD_PRELOAD` shim). It would be Linux-only, and it couldn't easily take per-frame RNG snapshots or bot keys.
-- **Also parked (owner's idea):** porting the engine to Rust (about 164k lines of C). It would give cheap in-memory rewind, a training engine for borg-reborn-rs, and WASM for the site; the cost is exact parity with the C engine and porting every upstream fix by hand. Check first whether borg-reborn-rs already has or plans its own simulation.
+- **Also parked (owner's idea):** porting the engine to Rust (about 164k lines of C). It would give cheap in-memory rewind, a training engine for Parametrized-Borg, and WASM for the site; the cost is exact parity with the C engine and porting every upstream fix by hand. Check first whether Parametrized-Borg already has or plans its own simulation.
 
 ## 5. The work, in order
 
 1. **Compare the three copies** (patched-borg-c's only to take what is better; it is then removed there):
    - borg-rs: `angband/src/native-replay.*`, the hooks above, `tools/`;
    - patched-borg-c: `tools/native-replay.c` and whatever wires it in: hooks in its `angband` source? a build-time patch?
-   - borg-reborn-rs: does it run the C engine? Does it link a Rust library into it (that decides how the recorder crate is linked, §2a)? Through `inkey_hack`? Does it record anything?
+   - Parametrized-Borg: does it run the C engine? Does it link a Rust library into it (that decides how the recorder crate is linked, §2a)? Through `inkey_hack`? Does it record anything?
 
    Write down what each has that the others lack, and pick the base.
 2. **Pick the engine base:** which vanilla Angband version the hook patch targets (4.2.5? the 4.2.6 the forks track? borg-rs just imported upstream fixes in v12R, PR #58, tag `4.2.6-impact-v12`).
@@ -213,7 +213,7 @@ Original licence and credit are preserved. Angband's licence is in `angband/docs
    - `tests/` (the round trip on vanilla + patch);
    - a licence and credits (from the donor headers and `IMPORTED.json`);
    - tag `v0.1.0` when the round trip passes.
-4. **Pin it from borg-rs first** (its copy is the most complete): vendor the release, link the crate through the Rust Borg's library, add the pin check, and keep the parity suites green (§7). Then borg-reborn-rs.
+4. **Pin it from borg-rs first** (its copy is the most complete): vendor the release, link the crate through the Rust Borg's library, add the pin check, and keep the parity suites green (§7). Then Parametrized-Borg.
 5. **Remove the recorder from patched-borg-c**, in that repository, following its own `CLAUDE.md`. Keep the provenance: the borg-rs and angband-recorder files keep their "adapted from patched-borg-c" credits.
 6. **Then the recorder features**, in `angband-recorder`, in this order:
    - the tree file and in-game branching (#63, §2b);
@@ -240,7 +240,7 @@ Original licence and credit are preserved. Angband's licence is in `angband/docs
   - raw saves, recordings and runs stay outside Git;
   - **never** open issues, PRs or comments on `angband/angband`.
 - **No benefit claims:** state what was run and what was not.
-- **patched-borg-c and borg-reborn-rs:** read their own `CLAUDE.md` before changing anything there.
+- **patched-borg-c and Parametrized-Borg:** read their own `CLAUDE.md` before changing anything there.
 
 ## 8. Recipes (borg-rs)
 

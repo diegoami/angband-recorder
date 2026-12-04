@@ -56,7 +56,7 @@
           "status": "completed",
           "conclusion": "success",
           "head_sha": "a794755072a14e3e0207df6c6cebf5845b400e8f",
-          "url": "https://github.com/diegoami/borg-reborn-rs/actions/runs/43629292971/job/132552094489",
+          "url": "https://github.com/diegoami/Parametrized-Borg/actions/runs/43629292971/job/132552094489",
           "started_at": "2026-11-14T18:55:48Z",
           "completed_at": "2026-11-14T18:57:27Z"
         },
@@ -65,7 +65,7 @@
           "status": "completed",
           "conclusion": "success",
           "head_sha": "a794755072a14e3e0207df6c6cebf5845b400e8f",
-          "url": "https://github.com/diegoami/borg-reborn-rs/actions/runs/43629292971/job/132552094465",
+          "url": "https://github.com/diegoami/Parametrized-Borg/actions/runs/43629292971/job/132552094465",
           "started_at": "2026-11-14T18:55:49Z",
           "completed_at": "2026-11-14T18:56:59Z"
         },
@@ -74,7 +74,7 @@
           "status": "completed",
           "conclusion": "success",
           "head_sha": "a794755072a14e3e0207df6c6cebf5845b400e8f",
-          "url": "https://github.com/diegoami/borg-reborn-rs/actions/runs/43629292971/job/132552094245",
+          "url": "https://github.com/diegoami/Parametrized-Borg/actions/runs/43629292971/job/132552094245",
           "started_at": "2026-11-14T18:55:48Z",
           "completed_at": "2026-11-14T19:09:29Z"
         }

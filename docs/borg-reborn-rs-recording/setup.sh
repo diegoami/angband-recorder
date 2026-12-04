@@ -6,7 +6,7 @@
 # that), which is the build run-env.sh and the other scripts use when BRR_BUILD is not set.
 # Refuses an existing $BRR_BUILD: keep old builds, they replay old recordings.
 set -euo pipefail
-: "${BORG_REBORN_RS:=$HOME/projects/angband/borg-reborn-rs}"
+: "${BORG_REBORN_RS:=$HOME/projects/angband/Parametrized-Borg}"
 REV="${1:-origin/track-p}"
 # The local main of that checkout is not moved by a fetch and can be far behind (with an old recorder pin).
 # Fetch every branch: a checkout that tracks only main would otherwise never get origin/track-p.

@@ -101,7 +101,7 @@
     },
     {
       "id": "reborn",
-      "repository": "diegoami/borg-reborn-rs",
+      "repository": "diegoami/Parametrized-Borg",
       "base": "e9a6a521f3ac2fc631aed2c2e3d6c595dde9ab71",
       "head": "a794755072a14e3e0207df6c6cebf5845b400e8f",
       "tree": "c1dc2ebca6d924593cc3830717cf04618cf72ca2",

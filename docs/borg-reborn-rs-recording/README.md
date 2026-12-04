@@ -1,8 +1,8 @@
-# Recording borg-reborn-rs games
+# Recording Parametrized-Borg games
 
 The owner's workflow (set up 2026-11-17) for recording, replaying, opening and
-watching games of the consumer borg-reborn-rs with this recorder. It runs in a
-separate local build: nothing here changes borg-reborn-rs or its pin, and
+watching games of the consumer Parametrized-Borg with this recorder. It runs in a
+separate local build: nothing here changes Parametrized-Borg or its pin, and
 recordings, saves and builds stay outside Git.
 
 The scripts are in this directory. `S` below means this directory, e.g.
@@ -10,7 +10,7 @@ The scripts are in this directory. `S` below means this directory, e.g.
 
 | Script | What |
 |---|---|
-| `setup.sh [REV]` | Makes the recording build of `REV` (default `origin/track-p`, fetched): a detached worktree of borg-reborn-rs at `$BRR_BUILD` (default `~/angband-builds/borg-reborn-rs-recording-<REV>`), the return settings in its `harness/borg.txt`, and a headless game with the recorder on in `build/rec` (`-DSUPPORT_BORG_RECORDING=ON`), and the `~/angband-builds/current` link. |
+| `setup.sh [REV]` | Makes the recording build of `REV` (default `origin/track-p`, fetched): a detached worktree of Parametrized-Borg at `$BRR_BUILD` (default `~/angband-builds/borg-reborn-rs-recording-<REV>`), the return settings in its `harness/borg.txt`, and a headless game with the recorder on in `build/rec` (`-DSUPPORT_BORG_RECORDING=ON`), and the `~/angband-builds/current` link. |
 | `record.sh` | Records a game and shows it live in the terminal. |
 | `angband-reborn-record` | Plays a game **in a window**, recorded from startup (the command you run; installed by `install-launcher.sh`). |
 | `install-launcher.sh [BUILD]` | Builds the game with X11 and the recorder for a build, and installs `angband-reborn-record` from it. |
@@ -21,11 +21,11 @@ The scripts are in this directory. `S` below means this directory, e.g.
 | `watch-recording.py` | Plays a recording's screens in the terminal, also live (`--follow`). |
 
 Environment: `BRR_BUILD` (the recording build; when unset, the build `~/angband-builds/current` points at) and
-`BORG_REBORN_RS` (the main checkout, default `~/projects/angband/borg-reborn-rs`).
+`BORG_REBORN_RS` (the main checkout, default `~/projects/angband/Parametrized-Borg`).
 
 ## The current build
 
-`~/angband-builds/borg-reborn-rs-recording-398f76ef`, borg-reborn-rs commit
+`~/angband-builds/borg-reborn-rs-recording-398f76ef`, Parametrized-Borg commit
 `398f76ef` (made 2026-11-21), recorder v0.3.1, executable SHA-256
 `23646c0be745da2776ddbacca4381fdb21b448ae43c24ea335efd2efc599ea94`. Its
 recordings end with the `final` frame, also when a window is killed or closed. `~/angband-builds/current` points at it:
@@ -176,7 +176,7 @@ $S/open-save.sh SAVEFILE COPYNAME     # a second, separate copy
 ```
 
 It copies the save to `~/angband-play/COPYNAME/` and opens it with the X11
-build in the main checkout (`~/projects/angband/borg-reborn-rs/build/watch`,
+build in the main checkout (`~/projects/angband/Parametrized-Borg/build/watch`,
 same engine). The original is never changed. Running it again with the same
 name continues that copy.
 
@@ -263,10 +263,10 @@ new build (section *A new build*); the older installs keep working for their
 recordings.
 
 Current install: `~/angband-builds/borg-reborn-rs-recording-398f76ef/launcher`
-(borg-reborn-rs `398f76ef`, recorder v0.3.1, game SHA-256
+(Parametrized-Borg `398f76ef`, recorder v0.3.1, game SHA-256
 `541181826a80a0d82d5b1aa03af00c917548c57d2f155a9587ef1871aae8da84`). The
 previous one, made by hand, was
-`~/projects/angband/borg-reborn-rs/build/installed/d4471de7…/recording`
+`~/projects/angband/Parametrized-Borg/build/installed/d4471de7…/recording`
 (`d4471de7`, recorder v0.2.0); it is not in any repository and no script made it.
 
 **How a windowed recording ends** (checked with a test character under a virtual
@@ -289,12 +289,12 @@ with a signal, and replaying a windowed recording (`replay --verify` needs a
 
 ## A new build, and how to get the latest
 
-Make one when borg-reborn-rs has changed: a new Borg, or a recorder pin update.
-A build is a snapshot of borg-reborn-rs at one revision with the Borg compiled
+Make one when Parametrized-Borg has changed: a new Borg, or a recorder pin update.
+A build is a snapshot of Parametrized-Borg at one revision with the Borg compiled
 into the game, so a changed Borg needs a new build. **Keep the old builds**: a
 recording replays only with the executable that made it.
 
-1. **Build the latest.** With no arguments `setup.sh` fetches borg-reborn-rs and
+1. **Build the latest.** With no arguments `setup.sh` fetches Parametrized-Borg and
    builds `origin/track-p` (the owner's latest line, ahead of `main`) into
    `~/angband-builds/borg-reborn-rs-recording-<revision>`
    (the revision as 8 hex digits, so the name says which Borg it has). It takes
@@ -304,7 +304,7 @@ recording replays only with the executable that made it.
    ```sh
    $S/setup.sh
    ```
-   For another revision give it (a commit hash or branch of borg-reborn-rs):
+   For another revision give it (a commit hash or branch of Parametrized-Borg):
    `$S/setup.sh 88d98537`. `NO_CURRENT=1 $S/setup.sh REV` builds without moving
    the link. To choose the directory: `BRR_BUILD=~/angband-builds/NAME $S/setup.sh`.
    The parameters in `run-env.sh` and the `borg_trip_*` settings carry over:
@@ -331,17 +331,17 @@ recording replays only with the executable that made it.
    tail -n1 ~/angband-recordings/NAME/native/frames.jsonl | python3 -c "import sys,json;f=json.loads(sys.stdin.read());print(f['phase'],f['turn'],f['dead'])"   # final <death turn> 1 (alive at the turn limit: final <turn> 0)
    ```
 3. **Remove a build you no longer need** with git, not `rm -rf`: the build is a
-   git worktree of borg-reborn-rs, and deleting the directory leaves a record
+   git worktree of Parametrized-Borg, and deleting the directory leaves a record
    that makes `setup.sh` fail ("missing but already registered worktree").
    ```sh
-   git -C ~/projects/angband/borg-reborn-rs worktree remove --force ~/angband-builds/DIR
-   # if the directory is already gone:  git -C ~/projects/angband/borg-reborn-rs worktree prune
+   git -C ~/projects/angband/Parametrized-Borg worktree remove --force ~/angband-builds/DIR
+   # if the directory is already gone:  git -C ~/projects/angband/Parametrized-Borg worktree prune
    ```
    Recordings made with a removed build can no longer be replayed. If `current`
    pointed at it, run `setup.sh` again or `ln -sfnT ~/angband-builds/DIR ~/angband-builds/current`.
 
 A recorder release reaches the builds only through a pin-update change in
-borg-reborn-rs (v0.3.0: its PR #809). After one is merged, a build made from a
+Parametrized-Borg (v0.3.0: its PR #809). After one is merged, a build made from a
 revision at or after the merge has it.
 
 ## Recordings so far

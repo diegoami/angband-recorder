@@ -18,7 +18,7 @@ git clone https://github.com/diegoami/angband-recorder.git "$M1_ROOT/angband-rec
 git -C "$M1_ROOT/angband-recorder" switch --detach 8a3352d8ef01a933c1e93e43f6fa3f1d9959cc04
 git clone https://github.com/diegoami/borg-rs.git "$M1_ROOT/borg-rs"
 git -C "$M1_ROOT/borg-rs" switch --detach 10b5b50e792329275bd2a9a1094fbafc45998cba
-git clone https://github.com/diegoami/borg-reborn-rs.git "$M1_ROOT/borg-reborn-rs"
+git clone https://github.com/diegoami/Parametrized-Borg.git "$M1_ROOT/borg-reborn-rs"
 git -C "$M1_ROOT/borg-reborn-rs" switch --detach a794755072a14e3e0207df6c6cebf5845b400e8f
 git clone https://github.com/diegoami/patched-borg-c.git "$M1_ROOT/patched-borg-c"
 git -C "$M1_ROOT/patched-borg-c" switch --detach 4ab1fc2620137ee892e9f436ed9bf63633f39a97
