@@ -1,7 +1,7 @@
 # Rolling native save points and fast inspection
 
 Owner-requested incident tooling after the PlanMage wild-cat death in
-borg-reborn-rs#350. This is save retention and read-only navigation, not the
+Parametrized-Borg#350. This is save retention and read-only navigation, not the
 future branch-tree menu and not an assertion that milestone M1 is accepted.
 
 ## Capture

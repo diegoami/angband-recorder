@@ -2,7 +2,11 @@
 set -euo pipefail
 # The window launcher: a game window, recorded from startup. Installed by install-launcher.sh.
 # BORG_REBORN_RS: the main checkout, which holds the character's data dir (.angband-reborn).
-repo=${BORG_REBORN_RS:-$HOME/projects/angband/borg-reborn-rs}
+default_repo=$HOME/projects/angband/Parametrized-Borg
+if [ ! -d "$default_repo" ] && [ -d "$HOME/projects/angband/borg-reborn-rs" ]; then
+    default_repo=$HOME/projects/angband/borg-reborn-rs
+fi
+repo=${BORG_REBORN_RS:-$default_repo}
 install_dir=$(cd "$(dirname "$(realpath "$0")")" && pwd)
 recorder="$install_dir/angband-recorder"
 recording_streams() {

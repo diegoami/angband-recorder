@@ -16,7 +16,7 @@ No next milestone starts automatically.
 ## Owner-requested incident support, 2026-11-15
 
 The owner explicitly requested rolling save points and quick turn inspection
-after borg-reborn-rs#350. This standalone implementation/PR covers optional
+after Parametrized-Borg#350. This standalone implementation/PR covers optional
 native save retention and CLI viewing only. It does not accept M1, publish an
 acceptance tag, open the full branch-tree/menu batch, or authorize consumers
 to bypass tagged release pins. The owner retains milestone review/release
